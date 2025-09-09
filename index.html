@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Age Calculator — Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <!-- simple SVG mark -->
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="20" height="20" rx="6" fill="#0A66C2"/>
+          <path d="M7 12.5C8.333 10.333 10 9 12 9s3.667 1.333 5 3.5" stroke="white" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="product">AgeCalc</h1>
+        <p class="subtitle">Professional age calculator & statistics</p>
+      </div>
+    </div>
+
+    <nav class="actions">
+      <a class="cta" href="#" target="_blank" rel="noopener">Share</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="control-card card">
+      <div class="control-left">
+        <h2>Calculate your age</h2>
+        <p class="muted">Enter your birth date to see exact age and stats.</p>
+
+        <form id="age-form" class="form" novalidate>
+          <label for="birthdate" class="label">Birth date</label>
+          <input id="birthdate" name="birthdate" type="date" class="input" aria-describedby="birth-help" required>
+          <div id="birth-help" class="help">Select date (YYYY-MM-DD)</div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="calc-btn">Calculate</button>
+            <button type="reset" class="btn ghost" id="reset-btn">Reset</button>
+          </div>
+
+          <p id="error" role="alert" class="error" hidden></p>
+        </form>
+      </div>
+
+      <div class="control-right">
+        <div class="summary">
+          <h3 class="small">Quick snapshot</h3>
+          <div class="stat">
+            <div class="stat-value" id="ageYMD">—</div>
+            <div class="stat-label">Exact age</div>
+          </div>
+
+          <div class="meta">
+            <div class="meta-item"><strong id="totalDays">—</strong><span>Days</span></div>
+            <div class="meta-item"><strong id="totalMonths">—</strong><span>Months</span></div>
+            <div class="meta-item"><strong id="totalWeeks">—</strong><span>Weeks</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results" class="results-grid" aria-live="polite" hidden>
+      <div class="card result-card">
+        <h4>Days until next birthday</h4>
+        <p class="result-large" id="daysToNext">—</p>
+      </div>
+
+      <div class="card result-card">
+        <h4>Day of week born</h4>
+        <p class="result-large" id="weekday">—</p>
+      </div>
+
+      <div class="card result-card">
+        <h4>Age in years, months, days</h4>
+        <p class="result-large" id="ageBreakdown">—</p>
+      </div>
+
+      <div class="card result-card">
+        <h4>Calculated on</h4>
+        <p class="result-large" id="computedAt">—</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© <span id="year"></span> AgeCalc</div>
+      <div class="footer-link"><a href="https://time.is/" target="_blank" rel="noopener">Time source</a></div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
